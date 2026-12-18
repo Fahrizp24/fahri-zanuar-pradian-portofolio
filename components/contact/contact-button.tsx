@@ -48,8 +48,8 @@ export function ContactButton(): ReactNode {
         copied ? t("emailCopied") : open ? `${t("copyEmail")} ${EMAIL}` : t("showEmail")
       }
       transition={{ layout: { duration: 0.55, ease: EASE } }}
-      style={{ borderRadius: 12 }}
-      className="focus-ring relative inline-flex h-11 cursor-pointer items-center justify-center bg-foreground px-5 text-sm font-medium text-background"
+      style={{ borderRadius: 17 }}
+      className="clay-btn focus-ring relative inline-flex h-[52px] cursor-pointer items-center justify-center px-7 text-[15px] font-black"
     >
       <motion.span
         layout="position"

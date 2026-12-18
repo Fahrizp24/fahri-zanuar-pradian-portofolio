@@ -91,7 +91,7 @@ function NavThemeToggle(): ReactNode {
           : "Toggle theme"
       }
       aria-pressed={mounted ? isDark : undefined}
-      className="focus-ring relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-background ring-1 ring-foreground/8 transition-colors"
+      className="clay-btn-soft focus-ring relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full"
     >
       <span aria-hidden="true" className="relative h-4 w-4">
         <Sun
@@ -158,7 +158,7 @@ export function Nav(): ReactNode {
       aria-label="Primary"
       className="fixed left-1/2 top-4 z-50 max-w-[calc(100vw-1rem)] -translate-x-1/2 sm:top-6"
     >
-      <div className="flex items-center gap-1 rounded-full bg-background p-1.5 shadow-sm border border-foreground/8">
+      <div className="clay-card flex items-center gap-1 rounded-full p-1.5">
         <ul ref={listRef} className="relative flex items-center gap-1">
           {pillRect && (
             <motion.span
@@ -171,7 +171,7 @@ export function Nav(): ReactNode {
                   : { duration: 0 }
               }
               style={{ left: 0, top: 0, bottom: 0 }}
-              className="absolute rounded-full bg-foreground/5 ring-1 ring-foreground/8"
+              className="absolute rounded-full bg-[#f0ddba] shadow-[inset_0_2px_3px_rgba(255,255,255,.9),inset_0_-6px_10px_rgba(122,84,48,.18)] dark:bg-[#4a3826]"
             />
           )}
           {NAV_ITEMS.map((item, index) => {
@@ -187,7 +187,7 @@ export function Nav(): ReactNode {
                 <Link
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className="focus-ring relative inline-flex cursor-pointer items-center justify-center rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-300 min-[420px]:px-3 sm:px-4 sm:text-sm"
+                  className="focus-ring relative inline-flex cursor-pointer items-center justify-center rounded-full px-2.5 py-1.5 text-[13px] font-extrabold transition-colors duration-300 min-[420px]:px-3 sm:px-4 sm:text-sm"
                 >
                   <span
                     className={

@@ -231,20 +231,22 @@ export function Projects({
     <section className="relative w-full">
       <div className="mx-auto w-full max-w-275 px-6 sm:px-10">
         {withHeadline ? (
-          <FadeIn className="flex flex-col items-center gap-5 pt-12 pb-8 text-center sm:pt-14 sm:pb-10">
-            <h2 className="font-serif text-[2.5rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[3rem] lg:text-[3.5rem]">
-              {t("projectHeadline")}
-            </h2>
-            <p className="max-w-[33ch] text-[18px] leading-[1.45] tracking-tight text-foreground/65 sm:text-[20px]">
-              {t("projectTagline")}
+          <FadeIn className="flex flex-col items-center gap-3 pt-6 pb-12 text-center">
+            <p className="text-[13px] font-black uppercase tracking-[0.14em] text-[#c26a38] dark:text-[#d1814e]">
+              Selected work
             </p>
+            <h2 className="text-[2.4rem] font-black leading-[1.1] tracking-[-0.025em] text-foreground md:text-[3.2rem]">
+              {t("projectHeadline")}.
+            </h2>
           </FadeIn>
         ) : null}
 
         <div className="mb-16 last:mb-0">
-          <h2 className="mb-6 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            {t("projects")}
-          </h2>
+          {!viewMoreVisible ? (
+            <h2 className="mb-6 text-2xl font-black tracking-[-0.02em] text-foreground sm:text-3xl">
+              {t("projects")}
+            </h2>
+          ) : null}
           {!viewMoreVisible ? (
             <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label={t("projects")}>
               {TOPIC_FILTERS.map((filter) => (
@@ -253,10 +255,8 @@ export function Projects({
                   type="button"
                   aria-pressed={topic === filter.id}
                   onClick={() => setTopic(filter.id)}
-                  className={`focus-ring h-9 cursor-pointer rounded-full px-4 text-[13px] font-medium tracking-tight transition-colors ${
-                    topic === filter.id
-                      ? "bg-foreground text-background"
-                      : "bg-background text-foreground/60 ring-1 ring-foreground/10 hover:text-foreground"
+                  className={`focus-ring h-10 cursor-pointer rounded-full px-5 text-sm font-extrabold transition-transform hover:-translate-y-0.5 ${
+                    topic === filter.id ? "clay-btn" : "clay-btn-soft"
                   }`}
                 >
                   {t(filter.labelKey)}
@@ -264,9 +264,25 @@ export function Projects({
               ))}
             </div>
           ) : null}
-          <div className="columns-1 gap-6 md:columns-2 md:gap-7">
+          <div
+            className={
+              viewMoreVisible
+                ? "grid grid-cols-1 gap-7 md:grid-cols-2"
+                : "columns-1 gap-6 md:columns-2 md:gap-7"
+            }
+          >
             {items.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} t={t} />
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                t={t}
+                featured={
+                  viewMoreVisible &&
+                  (project.id === "sikluspangan" || project.id === "veriscribe")
+                }
+                flip={project.id === "veriscribe"}
+              />
             ))}
           </div>
         </div>
@@ -275,7 +291,7 @@ export function Projects({
           <div className="mt-12 flex justify-center sm:mt-16">
             <Link
               href="/projects"
-              className="border border-foreground/8 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5"
+              className="clay-btn-soft focus-ring group inline-flex h-[52px] cursor-pointer items-center gap-2 rounded-[17px] px-7 text-[15px] font-black"
             >
               {t("viewWork")}
               <ArrowRight
@@ -294,10 +310,14 @@ function ProjectCard({
   project,
   index,
   t,
+  featured = false,
+  flip = false,
 }: {
   project: Project;
   index: number;
   t: (id: string) => string;
+  featured?: boolean;
+  flip?: boolean;
 }): ReactNode {
   const Icon = project.icon;
   const copyKey = project.id === "word-to-form" ? "Word" : project.id === "veriscribe" ? "VeriScribe" : project.id === "sikluspangan" ? "SiklusPangan" : project.id === "hermes" ? "Hermes" : project.id === "safeband" ? "Safe" : project.id === "fasilitas" ? "Fixit" : project.id === "safeform" ? "SafeForm" : project.id === "prestasi" ? "Prestasi" : project.id === "vision-vehicle-detection" ? "Vision" : project.id === "catatdong" ? "CatatDong" : "Emotion";
@@ -305,27 +325,56 @@ function ProjectCard({
   return (
     <FadeIn
       delay={Math.min(index * 0.06, 0.3)}
-      className="mb-6 break-inside-avoid md:mb-7"
+      className={
+        featured
+          ? "md:col-span-2"
+          : "mb-6 break-inside-avoid md:mb-7 [&]:md:mb-0"
+      }
     >
       <a
         href={project.href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${actionLabel}: ${t(`project${copyKey}Title`)}`}
-        className="project-card block rounded-3xl focus-ring"
+        className="project-card block h-full rounded-[36px] focus-ring"
       >
-        <article className="flex cursor-pointer flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 transition-colors hover:border-foreground/20 sm:p-3.5">
-          <header className="flex items-center gap-2.5 px-1 pt-2">
-            <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
-              <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
+        <article
+          className={`${
+            featured ? "clay-featured" : "clay-card"
+          } flex h-full cursor-pointer flex-col gap-4 rounded-[36px] p-[18px] ${
+            featured
+              ? "md:grid md:grid-cols-[1.08fr_0.92fr] md:items-center md:gap-8 md:p-[22px]"
+              : ""
+          }`}
+        >
+          <header
+            className={`flex items-center justify-between gap-3 px-2 pt-2 ${
+              featured ? `md:row-start-1 md:self-end md:px-0 md:pt-0 ${flip ? "md:col-start-1" : "md:col-start-2"}` : ""
+            }`}
+          >
+            <span className="flex items-center gap-2.5">
+              <span className="clay-btn-soft inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="text-xs font-black uppercase tracking-[0.14em] text-[#c26a38] dark:text-[#d1814e]">
+                {project.iconLabel}
+              </span>
             </span>
-            <span className="text-sm font-medium tracking-tight text-foreground">
-              {project.iconLabel}
-            </span>
+            {featured ? (
+              <span className="clay-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-black">
+                Featured
+              </span>
+            ) : null}
           </header>
 
           <div
-            className="project-card__image ring-foreground/5 relative w-full overflow-hidden rounded-2xl bg-foreground/5 ring-1"
+            className={`project-card__image relative w-full overflow-hidden rounded-[26px] bg-foreground/5 shadow-[0_10px_24px_rgba(122,84,48,.2)] ${
+              featured
+                ? flip
+                  ? "md:col-start-2 md:row-span-3 md:row-start-1"
+                  : "md:col-start-1 md:row-span-3 md:row-start-1"
+                : ""
+            }`}
             style={{
               aspectRatio: project.imageRatio,
               maxHeight: project.imageMaxHeight,
@@ -344,20 +393,30 @@ function ProjectCard({
             </div>
           </div>
 
-          <div className="flex flex-col gap-2.5 px-1 pb-1">
-            <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
+          <div className={`flex flex-col gap-2.5 px-2 pb-1 ${
+              featured ? `md:px-0 ${flip ? "md:col-start-1" : "md:col-start-2"}` : ""
+            }`}>
+            <h3 className={`font-black leading-[1.22] tracking-[-0.018em] text-foreground ${featured ? "text-[26px] sm:text-[30px]" : "text-[21px] sm:text-[23px]"}`}>
               {t(`project${copyKey}Title`)}
             </h3>
-            <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
+            <p className="text-[15px] font-bold leading-[1.6] text-foreground/70">
               {t(`project${copyKey}Desc`)}
             </p>
           </div>
 
-          <div className="flex items-center justify-between gap-3 px-1 pb-2">
-            <p className="text-[12px] tracking-tight text-foreground/50">
-              {project.meta}
+          <div
+            className={`mt-auto flex flex-wrap items-center justify-between gap-3 px-2 pb-2 pt-2 ${
+              featured ? `md:self-start md:px-0 ${flip ? "md:col-start-1" : "md:col-start-2"}` : ""
+            }`}
+          >
+            <p className="text-sm font-black text-[#9c4f24] dark:text-[#e6cb9e]">
+              {project.meta.split(", ").join(" · ")}
             </p>
-            <span className="shrink-0 text-[12px] font-medium tracking-tight text-foreground/60">
+            <span
+              className={`${
+                featured ? "clay-btn" : "clay-btn-soft"
+              } inline-flex h-11 shrink-0 items-center rounded-[15px] px-5 text-sm font-black`}
+            >
               {actionLabel}
             </span>
           </div>
