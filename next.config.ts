@@ -12,14 +12,6 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "cdn.dribbble.com",
       },
-      {
-        protocol: "https",
-        hostname: "portfolio-clay-assets-fahrizp24s-projects.vercel.app",
-      },
-      {
-        protocol: "https",
-        hostname: "portfolio-clay-assets2-fahrizp24s-projects.vercel.app",
-      },
     ],
   },
 };

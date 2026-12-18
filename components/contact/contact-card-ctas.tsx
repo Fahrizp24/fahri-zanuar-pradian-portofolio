@@ -28,7 +28,7 @@ export function ContactCardCtas(): ReactNode {
         >
           <Link
             href="/projects"
-            className="clay-btn-soft focus-ring group inline-flex h-[52px] cursor-pointer items-center gap-2 rounded-[17px] px-7 text-[15px] font-black"
+            className="border border-foreground/5 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-background px-5 py-2.5 text-sm font-medium text-foreground shadow-md/2 transition-colors"
           >
             {t("seeProjects")}
             <ArrowRight
